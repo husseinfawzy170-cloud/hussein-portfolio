@@ -8,9 +8,10 @@ window.PORTFOLIO_DATA = {
     name: "HUSSEIN",
     taglineAr: "تصميم مواقع، فيديوهات، وبوستات إعلانية",
     taglineEn: "Web Design, Video Production & Ad Campaigns",
-    instagram: "https://www.instagram.com/wadgtech",
-    email: "hello@hussein-studio.com",
-    whatsapp: "https://wa.me/201000000000"
+    instagram: "https://www.instagram.com/7_s_s_e_i_n_/",
+    facebook: "https://www.facebook.com/hussien.tota.love/?locale=ar_AR",
+    whatsapp: "https://wa.me/201129107520",
+    whatsappSecondary: "https://wa.me/201030853611"
   },
   projects: [
     {
@@ -68,7 +69,7 @@ window.PORTFOLIO_DATA = {
       summaryAr: "تصميم وتطوير متجر WADG TECH لمستحضرات العناية بالبشرة بتقنية الليبوسوم والببتيد، مع وضع ليلي ونهاري، تبديل لغة AR/EN، وبناء روتين يومي وسلة تسوق ولوحة تحكم.",
       summaryEn: "Full-featured skincare storefront for WADG TECH featuring AR/EN bilingual support, dark/light theme toggle, AM/PM routine builder, cart, and Cloudflare Worker admin panel.",
       year: "2026",
-      client: "WADG TECH (@wadgtech)",
+      client: "WADG TECH",
       domain: "wadgtech-store.wadg.workers.dev",
       roleAr: "تصميم UI/UX، تطوير المتجر ثنائي اللغة، لوحة التحكم",
       roleEn: "UI/UX Design, Bilingual Frontend, Admin Worker Panel",
@@ -144,8 +145,8 @@ window.PORTFOLIO_DATA = {
       summaryAr: "باقة موسّعة ومختارة من 20 بوستر إعلاني و6 مقاطع ريلز دعائية لشركة WADG TECH تغطي السيروم، جل العين، وكريم النهار والليل — افتح المعرض الكامل.",
       summaryEn: "Expanded handpicked showcase of 20 social media ad posters and 6 promo reels for WADG TECH Skincare — open the full dedicated gallery.",
       year: "2026",
-      client: "WADG TECH (@wadgtech)",
-      domain: "instagram.com/wadgtech",
+      client: "WADG TECH",
+      domain: "wadgtech-store.wadg.workers.dev",
       roleAr: "تصميم إعلاني، دمج وتنقيح المنتج، مونتاج وإخراج فني",
       roleEn: "Ad Creative Design, Product Compositing, Reels & Art Direction",
       deliverables: ["20 Ad Posters", "6 Promo Reels", "Bilingual AR/EN", "Campaign Series"],
@@ -182,7 +183,7 @@ window.PORTFOLIO_DATA = {
       mediaType: "image",
       accent: "#65A30D",
       customPage: "wadg-social.html",
-      liveUrl: "https://www.instagram.com/wadgtech"
+      liveUrl: "https://wadgtech-store.wadg.workers.dev/"
     },
     {
       id: "certificates-platform",
@@ -330,7 +331,7 @@ window.PORTFOLIO_DATA = {
       summaryAr: "تصميم بروشور مطبوع ثلاثي الطيّات (وجه وظهر) لمجموعة العناية بالبشرة من WADG TECH بنسختين بصريتين (الأخضر الزمردي والباستيل الناعم) مع موكاب واقعي جاهز للطباعة والعرض.",
       summaryEn: "Double-sided trifold print brochure designed for WADG TECH Skincare in two art directions (Emerald Green & Soft Pastel), complete with print-ready spreads and realistic presentation mockups.",
       year: "2026",
-      client: "WADG TECH (@wadgtech)",
+      client: "WADG TECH",
       domain: "Print Design • Trifold Brochure",
       roleAr: "تصميم المطبوعات، إخراج البروشور الثلاثي، وتجهيز الموكاب الواقعي",
       roleEn: "Print Layout Design, Trifold Editorial Direction & Mockup Presentation",
