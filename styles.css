@@ -38,6 +38,8 @@ html {
   scroll-behavior: smooth;
   background: var(--bg);
   color: var(--text);
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -46,7 +48,8 @@ body {
   color: var(--text);
   font-family: "Cairo", "Space Grotesk", system-ui, -apple-system, sans-serif;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   position: relative;
 }
@@ -56,7 +59,11 @@ body.intro-active {
 }
 
 body.intro-active .neon-char-face,
-body.intro-active .neon-char-smoke {
+body.intro-active .neon-char-face::after,
+body.intro-active .neon-char-smoke,
+body.intro-active .neon-smoke-aura,
+body.intro-active .neon-smoke-aura::before,
+body.intro-active .neon-smoke-aura::after {
   animation: none;
   opacity: 0;
 }
@@ -845,57 +852,8 @@ button {
   box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.16);
 }
 
-@property --neon-top {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #ff8f98;
-}
-
-@property --neon-mid {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #e0112b;
-}
-
-@property --neon-deep {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #8c0414;
-}
-
-@property --neon-edge {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: rgba(255, 130, 140, 0.62);
-}
-
-@property --neon-glow {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: rgba(224, 17, 43, 0.94);
-}
-
-@property --neon-aura-a {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: rgba(210, 14, 38, 0.42);
-}
-
-@property --neon-aura-b {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: rgba(120, 4, 20, 0.36);
-}
-
-/* Giant Wide Neon Smoke Brand Display */
+/* Giant Wide Neon Smoke Brand Display — Pure GPU Deep Blood Red <-> Metallic Silver */
 .neon-name-wrap {
-  --neon-top: #ff8f98;
-  --neon-mid: #e0112b;
-  --neon-deep: #8c0414;
-  --neon-edge: rgba(255, 130, 140, 0.62);
-  --neon-glow: rgba(224, 17, 43, 0.94);
-  --neon-aura-a: rgba(210, 14, 38, 0.42);
-  --neon-aura-b: rgba(120, 4, 20, 0.36);
   position: relative;
   display: inline-grid;
   place-items: center;
@@ -905,19 +863,40 @@ button {
   user-select: none;
   isolation: isolate;
   transform: translateZ(0);
-  animation: neonBrandPalette 6.5s ease-in-out infinite alternate;
 }
 
 .neon-smoke-aura {
   position: absolute;
   inset: -22% -10%;
-  background:
-    radial-gradient(ellipse at 32% 50%, var(--neon-aura-a), transparent 56%),
-    radial-gradient(ellipse at 68% 48%, var(--neon-aura-b), transparent 58%),
-    radial-gradient(ellipse at 50% 62%, var(--neon-aura-a), transparent 64%);
   filter: blur(26px);
   pointer-events: none;
   z-index: 0;
+}
+
+.neon-smoke-aura::before,
+.neon-smoke-aura::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  will-change: opacity;
+}
+
+.neon-smoke-aura::before {
+  background:
+    radial-gradient(ellipse at 32% 50%, rgba(204, 10, 34, 0.5), transparent 56%),
+    radial-gradient(ellipse at 68% 48%, rgba(118, 4, 18, 0.42), transparent 58%),
+    radial-gradient(ellipse at 50% 62%, rgba(190, 12, 34, 0.38), transparent 64%);
+  opacity: 1;
+  animation: neonRedGlowFade 3.8s ease-in-out infinite alternate;
+}
+
+.neon-smoke-aura::after {
+  background:
+    radial-gradient(ellipse at 32% 50%, rgba(220, 232, 246, 0.44), transparent 56%),
+    radial-gradient(ellipse at 68% 48%, rgba(152, 168, 186, 0.36), transparent 58%),
+    radial-gradient(ellipse at 50% 62%, rgba(235, 242, 250, 0.34), transparent 64%);
+  opacity: 0;
+  animation: neonSilverFade 3.8s ease-in-out infinite alternate;
 }
 
 .neon-letters-row {
@@ -957,15 +936,16 @@ button {
   position: absolute;
   inset: 0;
   z-index: 0;
-  color: var(--neon-glow);
+  color: rgba(204, 10, 34, 0.88);
   filter: blur(13px);
   pointer-events: none;
-  animation: neonSmokeEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--char-delay, 0s) backwards;
+  animation:
+    neonSmokeEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--char-delay, 0s) backwards,
+    neonRedGlowFade 3.8s ease-in-out infinite alternate;
 }
 
 .neon-char:nth-child(even) .neon-char-smoke {
-  color: var(--neon-mid);
-  opacity: 0.9;
+  color: rgba(168, 8, 28, 0.84);
 }
 
 .neon-char-face {
@@ -974,15 +954,34 @@ button {
   display: inline-block;
   background: linear-gradient(
     180deg,
-    var(--neon-top) 0%,
-    var(--neon-mid) 52%,
-    var(--neon-deep) 100%
+    #ff707c 0%,
+    #cc0a22 48%,
+    #68020f 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 8px var(--neon-glow)) drop-shadow(0 0 24px var(--neon-aura-a));
+  filter: drop-shadow(0 0 10px rgba(204, 10, 34, 0.62));
   animation: neonCharEnter 0.82s cubic-bezier(0.16, 1, 0.3, 1) var(--char-delay, 0s) backwards;
+}
+
+.neon-char-face::after {
+  content: attr(data-char);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #dce4ee 46%,
+    #7f8e9f 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  will-change: opacity;
+  animation: neonSilverFade 3.8s ease-in-out infinite alternate;
 }
 
 .neon-smoke-wisp {
@@ -992,52 +991,27 @@ button {
   pointer-events: none;
   mix-blend-mode: screen;
   background:
-    radial-gradient(45% 65% at 25% 55%, var(--neon-aura-a), transparent 70%),
-    radial-gradient(50% 60% at 74% 45%, var(--neon-aura-b), transparent 72%);
+    radial-gradient(45% 65% at 25% 55%, rgba(204, 10, 34, 0.34), transparent 70%),
+    radial-gradient(50% 60% at 74% 45%, rgba(210, 224, 240, 0.24), transparent 72%);
   filter: blur(18px);
   animation: smokeSweep 6s ease-in-out infinite alternate;
 }
 
-@keyframes neonBrandPalette {
-  /* 1. Crisp Blood Red Crimson */
-  0% {
-    --neon-top: #ff949c;
-    --neon-mid: #e0112b;
-    --neon-deep: #8c0414;
-    --neon-edge: rgba(255, 130, 140, 0.65);
-    --neon-glow: rgba(224, 17, 43, 0.95);
-    --neon-aura-a: rgba(215, 14, 38, 0.44);
-    --neon-aura-b: rgba(125, 4, 20, 0.38);
+@keyframes neonSilverFade {
+  0%, 16% {
+    opacity: 0;
   }
-  /* 2. Bright Luxury Gold */
-  35% {
-    --neon-top: #fff5c8;
-    --neon-mid: #e8b328;
-    --neon-deep: #9c680a;
-    --neon-edge: rgba(255, 228, 138, 0.62);
-    --neon-glow: rgba(235, 182, 42, 0.92);
-    --neon-aura-a: rgba(230, 175, 38, 0.38);
-    --neon-aura-b: rgba(145, 92, 12, 0.34);
+  84%, 100% {
+    opacity: 1;
   }
-  /* 3. Crisp Platinum Silver */
-  68% {
-    --neon-top: #ffffff;
-    --neon-mid: #d8e2ec;
-    --neon-deep: #7a8b9c;
-    --neon-edge: rgba(235, 244, 255, 0.62);
-    --neon-glow: rgba(215, 232, 248, 0.88);
-    --neon-aura-a: rgba(185, 208, 230, 0.34);
-    --neon-aura-b: rgba(95, 118, 142, 0.32);
+}
+
+@keyframes neonRedGlowFade {
+  0%, 16% {
+    opacity: 0.94;
   }
-  /* 4. Crisp Smoky Ice Cyan-Blue */
-  100% {
-    --neon-top: #e2fcff;
-    --neon-mid: #1ec8eb;
-    --neon-deep: #0b689c;
-    --neon-edge: rgba(155, 244, 255, 0.65);
-    --neon-glow: rgba(30, 208, 242, 0.94);
-    --neon-aura-a: rgba(25, 198, 235, 0.42);
-    --neon-aura-b: rgba(16, 98, 185, 0.38);
+  84%, 100% {
+    opacity: 0;
   }
 }
 
@@ -2803,34 +2777,39 @@ html[dir="rtl"] @keyframes marqueeScroll {
   }
 }
 
-/* Pause neon color repaint when hero is scrolled out of viewport */
+/* Pause neon color crossfade when hero is scrolled out of viewport */
 .neon-name-wrap.neon-paused,
-.neon-name-wrap.neon-paused * {
+.neon-name-wrap.neon-paused *,
+.neon-name-wrap.neon-paused *::before,
+.neon-name-wrap.neon-paused *::after {
   animation-play-state: paused !important;
 }
 
-/* Skip off-screen card layout/paint until near viewport */
+/* Skip off-screen card layout/paint until near viewport (block-size ONLY to prevent horizontal overflow!) */
 .project-card,
 .social-card,
 .service-card {
+  width: 100%;
+  max-width: 100%;
   content-visibility: auto;
-  contain-intrinsic-size: 420px;
+  contain-intrinsic-block-size: 420px;
 }
 
 /* ============================================================================
-   MOBILE PERFORMANCE TUNING (Eliminates GPU blur/backdrop/WebGL bottlenecks)
+   MOBILE PERFORMANCE TUNING (Live ultra-light WebGL smoke + locked 60fps scroll)
    ============================================================================ */
 @media (max-width: 900px), (hover: none) and (pointer: coarse) {
-  /* 1. Replace heavy fixed WebGL + scanline repaints with lightweight CSS mist */
+  /* 1. Keep ultra-light WebGL smoke (#ps-mist-canvas), disable heavy holo + scanline roll */
   .ps-bg-holo,
   #ps-holo-canvas,
-  #ps-mist-canvas,
   .ps-scanlines::after {
     display: none !important;
     animation: none !important;
   }
 
-  .ps-mist-fallback {
+  #ps-mist-canvas {
+    display: block !important;
+    mix-blend-mode: normal !important;
     opacity: 1 !important;
   }
 
@@ -2861,15 +2840,21 @@ html[dir="rtl"] @keyframes marqueeScroll {
     background: rgba(8, 9, 13, 0.98);
   }
 
-  /* 3. Replace 16 Gaussian blur/drop-shadow filter passes on HUSSEIN with crisp zero-lag glow */
+  /* 3. Zero-blur GPU-composited Blood Red <-> Metallic Silver animation on mobile */
   .neon-name-wrap {
     padding: 16px 12px;
-    animation: none !important;
   }
 
   .neon-smoke-aura {
     filter: none !important;
-    background: radial-gradient(ellipse 68% 60% at 50% 52%, rgba(215, 16, 38, 0.34), rgba(14, 135, 185, 0.14) 55%, transparent 76%);
+  }
+
+  .neon-smoke-aura::before {
+    background: radial-gradient(ellipse 68% 60% at 50% 52%, rgba(204, 10, 34, 0.4), rgba(115, 4, 18, 0.18) 52%, transparent 76%);
+  }
+
+  .neon-smoke-aura::after {
+    background: radial-gradient(ellipse 68% 60% at 50% 52%, rgba(220, 232, 246, 0.36), rgba(145, 165, 188, 0.16) 52%, transparent 76%);
   }
 
   .neon-char-smoke,
@@ -2880,10 +2865,6 @@ html[dir="rtl"] @keyframes marqueeScroll {
 
   .neon-char-face {
     filter: none !important;
-    background: linear-gradient(180deg, #ff8f99 0%, #e5142f 52%, #a10619 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    text-shadow: 0 0 20px rgba(229, 20, 47, 0.6);
   }
 
   /* 4. Streamline Coverflow & Intro Splash animations for locked 60fps on phones */

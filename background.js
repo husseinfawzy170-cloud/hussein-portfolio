@@ -16,11 +16,14 @@
     window.matchMedia &&
     window.matchMedia("(max-width: 900px), (hover: none) and (pointer: coarse)").matches;
 
-  if (!holoCanvas || !mistCanvas || prefersReduced || isMobileDevice) {
+  if (!mistCanvas || prefersReduced) {
     if (fallback) fallback.style.opacity = "1";
-    if (holoWrap) holoWrap.style.display = "none";
-    if (mistCanvas) mistCanvas.style.display = "none";
     return;
+  }
+
+  // On mobile: run ONLY a single ultra-light opaque WebGL mist layer (no holo layer)
+  if (isMobileDevice && holoWrap) {
+    holoWrap.style.display = "none";
   }
 
   function createProgram(gl, vertSrc, fragSrc) {
@@ -235,32 +238,40 @@
     }
   `;
 
-  const glHolo = holoCanvas.getContext("webgl", { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power" });
+  const glHolo =
+    !isMobileDevice && holoCanvas
+      ? holoCanvas.getContext("webgl", { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power" })
+      : null;
   const glMist = mistCanvas.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "low-power" });
 
-  if (!glHolo || !glMist) {
+  if (!glMist) {
     if (fallback) fallback.style.opacity = "1";
     return;
   }
 
-  const progHolo = createProgram(glHolo, VERT_SRC, HOLO_FRAG);
+  const progHolo = glHolo ? createProgram(glHolo, VERT_SRC, HOLO_FRAG) : null;
   const progMist = createProgram(glMist, VERT_SRC, MIST_FRAG);
-  if (!progHolo || !progMist) {
+  if (!progMist) {
     if (fallback) fallback.style.opacity = "1";
     return;
   }
 
-  glHolo.useProgram(progHolo);
-  setupQuad(glHolo, progHolo);
+  if (glHolo && progHolo) {
+    glHolo.useProgram(progHolo);
+    setupQuad(glHolo, progHolo);
+  }
   glMist.useProgram(progMist);
   setupQuad(glMist, progMist);
 
-  const uHolo = {
-    time: glHolo.getUniformLocation(progHolo, "uTime"),
-    res: glHolo.getUniformLocation(progHolo, "uRes"),
-    mouse: glHolo.getUniformLocation(progHolo, "uMouse"),
-    vel: glHolo.getUniformLocation(progHolo, "uMouseVel")
-  };
+  const uHolo =
+    glHolo && progHolo
+      ? {
+          time: glHolo.getUniformLocation(progHolo, "uTime"),
+          res: glHolo.getUniformLocation(progHolo, "uRes"),
+          mouse: glHolo.getUniformLocation(progHolo, "uMouse"),
+          vel: glHolo.getUniformLocation(progHolo, "uMouseVel")
+        }
+      : null;
 
   const uMist = {
     time: glMist.getUniformLocation(progMist, "uTime"),
@@ -290,22 +301,33 @@
     targetY = 1.0 - e.clientY / Math.max(cachedWinH, 1);
   }, { passive: true });
 
+  let isScrolling = false;
+  let scrollIdleTimer = null;
+
   window.addEventListener("scroll", () => {
     cachedScrollY = window.scrollY || 0;
+    if (isMobileDevice) {
+      isScrolling = true;
+      if (scrollIdleTimer) clearTimeout(scrollIdleTimer);
+      scrollIdleTimer = setTimeout(() => { isScrolling = false; }, 140);
+    }
   }, { passive: true });
 
   function resize() {
     const w = window.innerWidth;
     const h = window.innerHeight;
 
-    // Soft blurred layers look identical at ~0.35x resolution with 85% less GPU load
-    holoCanvas.width = Math.max(160, Math.floor(w * 0.34));
-    holoCanvas.height = Math.max(120, Math.floor(h * 0.34));
-    glHolo.viewport(0, 0, holoCanvas.width, holoCanvas.height);
+    if (glHolo && holoCanvas) {
+      holoCanvas.width = Math.max(160, Math.floor(w * 0.34));
+      holoCanvas.height = Math.max(120, Math.floor(h * 0.34));
+      glHolo.viewport(0, 0, holoCanvas.width, holoCanvas.height);
+    }
 
-    const mistScale = Math.min(0.28, Math.sqrt(75000 / Math.max(w * h, 1)));
-    mistCanvas.width = Math.max(140, Math.floor(w * mistScale));
-    mistCanvas.height = Math.max(90, Math.floor(h * mistScale));
+    // Mobile uses ultra-light ~18k-pixel soft buffer (95% less GPU work, bilinearly smooth smoke)
+    const pixelBudget = isMobileDevice ? 18000 : 75000;
+    const mistScale = Math.min(isMobileDevice ? 0.24 : 0.28, Math.sqrt(pixelBudget / Math.max(w * h, 1)));
+    mistCanvas.width = Math.max(88, Math.floor(w * mistScale));
+    mistCanvas.height = Math.max(88, Math.floor(h * mistScale));
     glMist.viewport(0, 0, mistCanvas.width, mistCanvas.height);
 
     updateScrollMetrics();
@@ -318,11 +340,12 @@
   const start = performance.now();
   let lastDraw = 0;
   let renderedInitial = false;
+  const frameInterval = isMobileDevice ? 50 : 33; // 20fps mobile / 30fps desktop
 
   function frame(now) {
     requestAnimationFrame(frame);
-    if (document.hidden || now - lastDraw < 33) return; // 30fps cap & pause when hidden
-    if (renderedInitial && document.body.classList.contains("intro-active")) return;
+    if (document.hidden || now - lastDraw < frameInterval) return;
+    if (renderedInitial && (document.body.classList.contains("intro-active") || isScrolling)) return;
     renderedInitial = true;
     lastDraw = now;
 
@@ -337,7 +360,7 @@
     const scrollNorm = Math.min(Math.max(cachedScrollY / cachedMaxScroll, 0), 1);
     const heroFade = Math.max(0, 1.0 - cachedScrollY / (cachedWinH * 0.95));
 
-    if (holoWrap) {
+    if (holoWrap && glHolo) {
       holoWrap.style.opacity = heroFade.toFixed(2);
       holoWrap.style.visibility = heroFade <= 0.01 ? "hidden" : "visible";
     }
@@ -350,7 +373,7 @@
     glMist.uniform1f(uMist.scroll, scrollNorm);
     glMist.drawArrays(glMist.TRIANGLES, 0, 6);
 
-    if (heroFade > 0.01) {
+    if (glHolo && progHolo && uHolo && heroFade > 0.01) {
       glHolo.useProgram(progHolo);
       glHolo.clearColor(0, 0, 0, 0);
       glHolo.clear(glHolo.COLOR_BUFFER_BIT);
