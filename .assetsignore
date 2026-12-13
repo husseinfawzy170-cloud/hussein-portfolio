@@ -1,0 +1,12 @@
+.git
+.gitignore
+.assetsignore
+.cloudflare
+node_modules
+package.json
+package-lock.json
+cloudflare.config.ts
+README.md
+Avatar_Cinematic_20s_TikTok_9x16.mp4
+Avatar_ZaiMaAna_TikTok_Cinematic.mp4
+Avatar_ZaiMaAna_TikTok_Cinematic_Clean.mp4

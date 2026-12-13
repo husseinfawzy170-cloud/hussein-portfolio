@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>HUSSEIN — Web Design, Video &amp; Ad Campaigns</title>
+  <meta name="description" content="HUSSEIN — بورتفوليو متخصص في تصميم المواقع، تصميم ومونتاج الفيديوهات، وتصميم البوستات الإعلانية." />
+  <meta name="theme-color" content="#101012" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23050507'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23D4AF37' font-family='sans-serif' font-weight='800' font-size='34'%3EH%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=31" />
+</head>
+<body class="intro-active">
+  <!-- Full-Screen 7s Cinematic Smoky Intro Splash (Split-Curtain Exit) -->
+  <div id="intro-splash" class="intro-splash" role="dialog" aria-modal="true" aria-label="HUSSEIN Welcome Intro">
+    <div class="intro-curtain intro-curtain-left" aria-hidden="true"></div>
+    <div class="intro-curtain intro-curtain-right" aria-hidden="true"></div>
+    <div class="intro-smoke-back" aria-hidden="true"></div>
+    <div class="intro-smoke-front" aria-hidden="true"></div>
+
+    <div class="intro-stage">
+      <div class="intro-copy-col">
+        <div class="intro-copy-float">
+          <span class="intro-kicker">CREATIVE STUDIO • PORTFOLIO 2026</span>
+          <h2 class="intro-name" dir="ltr">HUSSEIN</h2>
+          <p class="intro-role">
+            تصميم مواقع، فيديوهات موشن جرافيك، وبوستات إعلانية
+          </p>
+          <div class="intro-pillars">
+            <span>تصميم وتطوير مواقع</span>
+            <span>فيديوهات موشن جرافيك وريلز</span>
+            <span>إعلانات وهويات بصرية</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="intro-portrait-col">
+        <div class="intro-portrait-float">
+          <div class="intro-portrait-aura" aria-hidden="true"></div>
+          <img
+            src="assets/hussein-portrait.webp?v=2"
+            alt="HUSSEIN"
+            class="intro-portrait-img"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="intro-bottom-bar">
+      <div class="intro-progress-track" aria-hidden="true">
+        <div id="intro-progress-fill" class="intro-progress-fill"></div>
+      </div>
+      <div class="intro-bottom-meta">
+        <span id="intro-countdown" class="intro-countdown" dir="ltr">05s</span>
+        <button id="intro-skip-btn" class="intro-skip-btn" type="button">دخول الموقع ↗</button>
+      </div>
+    </div>
+  </div>
+  <!-- Psychoactive-Inspired Fixed Layered Background -->
+  <div class="ps-bg-holo" id="ps-bg-holo" aria-hidden="true">
+    <canvas id="ps-holo-canvas"></canvas>
+    <div class="ps-holo-dots"></div>
+  </div>
+  <div class="ps-bg-mist" aria-hidden="true">
+    <canvas id="ps-mist-canvas"></canvas>
+    <div class="ps-mist-fallback"></div>
+    <div class="ps-scanlines"></div>
+  </div>
+
+  <!-- Custom Magnetic Cursor (Desktop) -->
+  <div id="cursor" class="cb-cursor" aria-hidden="true">
+    <span id="cursor-label" class="cb-cursor-label"></span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo magnetic" data-cursor="pill">
+        <span class="brand-dot"></span>
+        <span class="brand-text">HUSSEIN</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#work" class="nav-link" data-i18n="navWork">الأعمال</a>
+        <a href="smst-trading.html" class="nav-link" data-i18n="navSmst">شركة SMST TRADING</a>
+        <a href="wadg-social.html" class="nav-link" data-i18n="navSocial">سوشيال WADG TECH</a>
+        <a href="#services" class="nav-link" data-i18n="navServices">الخدمات</a>
+        <a href="#about" class="nav-link" data-i18n="navAbout">عنّي</a>
+        <a href="#faq" class="nav-link" data-i18n="navFaq">الأسئلة</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch Language">EN</button>
+        <a href="#contact" class="pill-btn pill-btn-light magnetic" data-cursor="pill" data-i18n="navContact">تواصل معي</a>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <a href="#work" class="drawer-link" data-i18n="navWork">الأعمال</a>
+      <a href="smst-trading.html" class="drawer-link" data-i18n="navSmst">شركة SMST TRADING</a>
+      <a href="wadg-social.html" class="drawer-link" data-i18n="navSocial">سوشيال WADG TECH</a>
+      <a href="#services" class="drawer-link" data-i18n="navServices">الخدمات</a>
+      <a href="#about" class="drawer-link" data-i18n="navAbout">عنّي</a>
+      <a href="#faq" class="drawer-link" data-i18n="navFaq">الأسئلة</a>
+      <a href="#contact" class="pill-btn pill-btn-light drawer-cta" data-i18n="navContact">تواصل معي</a>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero Section (Cuberto Inspired Centered Headline + Large Rounded Showreel Card) -->
+    <section class="hero-section">
+      <div class="ps-crosshairs" aria-hidden="true">
+        <span>+</span><span>+</span><span>+</span><span>+</span><span>+</span><span>+</span><span>+</span><span>+</span><span>+</span>
+      </div>
+      <div class="container">
+        <div class="hero-copy reveal">
+          <div class="availability-pill">
+            <span class="pulse-dot"></span>
+            <span data-i18n="heroBadge">متاح لمشاريع جديدة — مواقع • موشن جرافيك • إعلانات</span>
+          </div>
+
+          <!-- Giant Wide Neon Smoke Brand Display -->
+          <div class="neon-name-wrap" id="neon-name-wrap" aria-label="HUSSEIN">
+            <div class="neon-smoke-aura" aria-hidden="true"></div>
+            <div class="neon-letters-row" id="neon-letters-row" dir="ltr">
+              <span class="neon-char"><span class="neon-char-smoke" aria-hidden="true">H</span><span class="neon-char-face">H</span></span>
+              <span class="neon-char"><span class="neon-char-smoke" aria-hidden="true">U</span><span class="neon-char-face">U</span></span>
+              <span class="neon-char"><span class="neon-char-smoke" aria-hidden="true">S</span><span class="neon-char-face">S</span></span>
+              <span class="neon-char"><span class="neon-char-smoke" aria-hidden="true">S</span><span class="neon-char-face">S</span></span>
+              <span class="neon-char"><span class="neon-char-smoke" aria-hidden="true">E</span><span class="neon-char-face">E</span></span>
+              <span class="neon-char"><span class="neon-char-smoke" aria-hidden="true">I</span><span class="neon-char-face">I</span></span>
+              <span class="neon-char"><span class="neon-char-smoke" aria-hidden="true">N</span><span class="neon-char-face">N</span></span>
+            </div>
+            <div class="neon-smoke-wisp" aria-hidden="true"></div>
+          </div>
+
+          <h1 class="hero-title" data-i18n="heroTitle">
+            نصمم مواقع، فيديوهات موشن جرافيك وبوستات إعلانية تتجاوز المألوف
+          </h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            أساعد العلامات التجارية والشركات على بناء حضور بصري متكامل باللون الأسود والهوية الحديثة — من أول الموقع الإلكتروني حتى الريلز والحملات الإعلانية.
+          </p>
+        </div>
+      </div>
+
+      <!-- Full-Bleed Borderless 3D Perspective Coverflow Showcase -->
+      <div class="hero-showcase reveal" id="hero-showcase">
+        <div class="container">
+          <div class="cf-header">
+            <div class="cf-title-group">
+              <span class="eyebrow" data-i18n="reelEyebrow">HUSSEIN STUDIO • 3D SHOWCASE</span>
+              <h2 class="cf-heading" data-i18n="reelTitle">معرض تفاعلي لكل أعمالي: مواقع، فيديوهات وبوستات</h2>
+            </div>
+            <div class="cf-controls">
+              <button id="cf-play-toggle" class="cf-ctrl-btn" type="button" aria-label="Toggle Autoplay">❚❚</button>
+              <button id="cf-prev" class="cf-ctrl-btn" type="button" aria-label="Previous slide">‹</button>
+              <button id="cf-next" class="cf-ctrl-btn" type="button" aria-label="Next slide">›</button>
+              <span id="cf-counter" class="cf-counter">01 / 14</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cf-viewport" id="cf-viewport" role="region" aria-label="Portfolio 3D Slideshow"></div>
+
+        <div class="container">
+          <div class="cf-footer">
+            <div class="cf-active-info" id="cf-active-info"></div>
+            <div class="cf-dots" id="cf-dots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What I Do Section (Cuberto Two-Column Editorial Split) -->
+    <section class="intro-section" id="services">
+      <div class="container">
+        <div class="editorial-split reveal">
+          <div class="split-label" data-i18n="whatIDoLabel">WHAT I DO — ماذا أقدم</div>
+          <div class="split-body">
+            <p class="editorial-lead" data-i18n="whatIDoLead">
+              بدل ما تتعامل مع مصمم مواقع لوحده ومونتير لوحده ومصمم إعلانات لوحده — بقدملك منظومة بصرية متكاملة بتخلي موقعك، فيديوهاتك، وبوستاتك بيتكلموا نفس اللغة الاحترافية.
+            </p>
+          </div>
+        </div>
+
+        <!-- Services Interactive List -->
+        <div id="services-list" class="services-list"></div>
+      </div>
+    </section>
+
+    <!-- Infinite Marquee Strip -->
+    <section class="marquee-section" aria-label="Capabilities">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>ROSSETTA</span><span class="sep">✦</span>
+          <span>WADG TECH</span><span class="sep">✦</span>
+          <span>SMST COA APP</span><span class="sep">✦</span>
+          <span>WEB DESIGN</span><span class="sep">✦</span>
+          <span>VIDEO &amp; REELS</span><span class="sep">✦</span>
+          <span>MOTION GRAPHICS</span><span class="sep">✦</span>
+          <span>AD POSTERS</span><span class="sep">✦</span>
+          <span>HUSSEIN STUDIO</span><span class="sep">✦</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>ROSSETTA</span><span class="sep">✦</span>
+          <span>WADG TECH</span><span class="sep">✦</span>
+          <span>SMST COA APP</span><span class="sep">✦</span>
+          <span>WEB DESIGN</span><span class="sep">✦</span>
+          <span>VIDEO &amp; REELS</span><span class="sep">✦</span>
+          <span>MOTION GRAPHICS</span><span class="sep">✦</span>
+          <span>AD POSTERS</span><span class="sep">✦</span>
+          <span>HUSSEIN STUDIO</span><span class="sep">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work (Cuberto Staggered 2-Column Showcase) -->
+    <section class="work-section" id="work">
+      <div class="container">
+        <div class="work-header reveal">
+          <div>
+            <span class="section-kicker" data-i18n="workKicker">SELECTED WORK</span>
+            <h2 class="section-title" data-i18n="workTitle">مختارات من أعمالي</h2>
+          </div>
+
+          <div class="filter-pills" role="tablist" aria-label="Filter projects">
+            <button class="filter-pill active" data-filter="all" data-i18n="filterAll">الكل</button>
+            <button class="filter-pill" data-filter="web" data-i18n="filterWeb">تصاميم مواقع</button>
+            <button class="filter-pill" data-filter="video" data-i18n="filterVideo">تصاميم فيديوهات</button>
+            <button class="filter-pill" data-filter="ads" data-i18n="filterAds">بوستات إعلانية</button>
+          </div>
+        </div>
+
+        <!-- Staggered 2-column grid -->
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Why Hussein (Stats & Value Section like Cuberto) -->
+    <section class="why-section" id="about">
+      <div class="container">
+        <div class="editorial-split reveal">
+          <div class="split-label" data-i18n="whyLabel">WHY HUSSEIN — ليه تختارني</div>
+          <div class="split-body">
+            <h2 class="why-heading" data-i18n="whyHeading">
+              دمج الذوق الإعلاني مع دقة تصميم الويب وحركة الفيديو.
+            </h2>
+            <p class="why-copy" data-i18n="whyCopy">
+              هدفي إن العميل لما يدخل موقعك أو يشوف إعلانك أو الريل بتاعك، يحس فوراً إنه قدام براند تقيل وموثوق — من غير تعقيد وبتركيز كامل على النتائج.
+            </p>
+          </div>
+        </div>
+
+        <div class="stats-grid reveal">
+          <div class="stat-card">
+            <div class="stat-num">3-in-1</div>
+            <div class="stat-label" data-i18n="stat1">مواقع + فيديوهات + بوستات إعلانية بهوية واحدة</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">100%</div>
+            <div class="stat-label" data-i18n="stat2">تصميم مخصص يناسب كل براند من الصفر</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">4K / 60</div>
+            <div class="stat-label" data-i18n="stat3">جودة عرض عالية للريلز والمواقع على كل الشاشات</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">Fast</div>
+            <div class="stat-label" data-i18n="stat4">التزام تام بمواعيد التسليم وسرعة التنفيذ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion Section (Cuberto Style) -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="faq-side reveal">
+            <span class="section-kicker">FAQ</span>
+            <h2 class="section-title" data-i18n="faqTitle">أسئلة شائعة</h2>
+            <p class="faq-sub" data-i18n="faqSub">كل اللي محتاج تعرفه قبل ما نبدأ مشروعك الجاي.</p>
+          </div>
+          <div id="faq-list" class="faq-list reveal"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outro CTA (Cuberto Dark Outro Section) -->
+    <section class="outro-section" id="contact">
+      <div class="container">
+        <div class="outro-card reveal">
+          <span class="eyebrow" data-i18n="outroKicker">HAVE A PROJECT IN MIND?</span>
+          <h2 class="outro-title" data-i18n="outroTitle">عندك موقع، فيديو، أو حملة إعلانية عاوز تبدأها؟</h2>
+          <p class="outro-desc" data-i18n="outroDesc">
+            ابعتلي تفاصيل فكرتك وهنحولها لتصميم أسود شيك وحديث يرفع قيمة شغلك قدام عملائك.
+          </p>
+          <div class="outro-actions">
+            <a href="mailto:hello@hussein-studio.com" class="pill-btn pill-btn-light magnetic" data-cursor="pill" data-i18n="outroBtnEmail">راسلني بالإيميل</a>
+            <a href="https://www.instagram.com/wadgtech" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn-ghost magnetic" data-cursor="pill">
+              <span data-i18n="outroBtnIg">انستجرام @wadgtech</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Cuberto Clean Structural Footer) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-logo">
+          <span class="brand-dot"></span>
+          <span class="brand-text">HUSSEIN</span>
+        </div>
+        <p class="footer-note" data-i18n="footerNote">
+          تصميم مواقع • فيديوهات وموشن • بوستات إعلانية
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#work" data-i18n="navWork">الأعمال</a>
+        <a href="#services" data-i18n="navServices">الخدمات</a>
+        <a href="#about" data-i18n="navAbout">عنّي</a>
+        <a href="#faq" data-i18n="navFaq">الأسئلة</a>
+        <a href="#contact" data-i18n="navContact">تواصل معي</a>
+      </div>
+
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/wadgtech" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="mailto:hello@hussein-studio.com">Email</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 HUSSEIN. All rights reserved.</span>
+      <span class="footer-hint" data-i18n="footerHint">مصمم بهوية سوداء مستوحاة من الاستوديوهات العالمية</span>
+    </div>
+  </footer>
+
+  <!-- Project Detail / Media Lightbox Modal -->
+  <div id="project-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close">✕</button>
+      <div id="modal-content" class="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="data/projects.js?v=31"></script>
+  <script src="background.js?v=31"></script>
+  <script src="app.js?v=31"></script>
+</body>
+</html>

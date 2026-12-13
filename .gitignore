@@ -1,0 +1,10 @@
+# Unrelated root videos (not part of the portfolio site)
+Avatar_Cinematic_20s_TikTok_9x16.mp4
+Avatar_ZaiMaAna_TikTok_Cinematic.mp4
+Avatar_ZaiMaAna_TikTok_Cinematic_Clean.mp4
+
+# Tooling & OS
+.cloudflare/
+node_modules/
+.DS_Store
+Thumbs.db

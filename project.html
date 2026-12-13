@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>تفاصيل المشروع — HUSSEIN</title>
+  <meta name="theme-color" content="#101012" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23050507'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23D4AF37' font-family='sans-serif' font-weight='800' font-size='34'%3EH%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=31" />
+</head>
+<body>
+  <!-- Psychoactive-Inspired Fixed Layered Background -->
+  <div class="ps-bg-holo" id="ps-bg-holo" aria-hidden="true">
+    <canvas id="ps-holo-canvas"></canvas>
+    <div class="ps-holo-dots"></div>
+  </div>
+  <div class="ps-bg-mist" aria-hidden="true">
+    <canvas id="ps-mist-canvas"></canvas>
+    <div class="ps-mist-fallback"></div>
+    <div class="ps-scanlines"></div>
+  </div>
+
+  <!-- Custom Magnetic Cursor (Desktop) -->
+  <div id="cursor" class="cb-cursor" aria-hidden="true">
+    <span id="cursor-label" class="cb-cursor-label"></span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo magnetic" data-cursor="pill">
+        <span class="brand-dot"></span>
+        <span class="brand-text">HUSSEIN</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="index.html#work" class="nav-link" data-nav="work">الأعمال</a>
+        <a href="smst-trading.html" class="nav-link" data-nav="smst">شركة SMST TRADING</a>
+        <a href="wadg-social.html" class="nav-link" data-nav="social">سوشيال WADG TECH</a>
+        <a href="index.html#services" class="nav-link" data-nav="services">الخدمات</a>
+        <a href="index.html#about" class="nav-link" data-nav="about">عنّي</a>
+        <a href="index.html#faq" class="nav-link" data-nav="faq">الأسئلة</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch Language">EN</button>
+        <a href="index.html#contact" class="pill-btn pill-btn-light magnetic" data-cursor="pill" data-nav="contact">تواصل معي</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="project-page-main">
+    <div class="container" id="project-page-root"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="padding-top:0;">
+      <span>© 2026 HUSSEIN. All rights reserved.</span>
+      <a href="index.html#work" class="nav-link" id="footer-back-link">← العودة لجميع الأعمال</a>
+    </div>
+  </footer>
+
+  <script src="data/projects.js?v=31"></script>
+  <script src="background.js?v=31"></script>
+  <script src="project-page.js?v=31"></script>
+</body>
+</html>
