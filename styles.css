@@ -981,7 +981,6 @@ button {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 1.4px var(--neon-edge);
   filter: drop-shadow(0 0 8px var(--neon-glow)) drop-shadow(0 0 24px var(--neon-aura-a));
   animation: neonCharEnter 0.82s cubic-bezier(0.16, 1, 0.3, 1) var(--char-delay, 0s) backwards;
 }
@@ -2881,11 +2880,10 @@ html[dir="rtl"] @keyframes marqueeScroll {
 
   .neon-char-face {
     filter: none !important;
-    background: linear-gradient(180deg, #ff9ba3 0%, #e0112b 52%, #8c0414 100%);
+    background: linear-gradient(180deg, #ff8f99 0%, #e5142f 52%, #a10619 100%);
     -webkit-background-clip: text;
     background-clip: text;
-    -webkit-text-stroke: 1.2px rgba(255, 145, 155, 0.65);
-    text-shadow: 0 0 18px rgba(224, 17, 43, 0.55);
+    text-shadow: 0 0 20px rgba(229, 20, 47, 0.6);
   }
 
   /* 4. Streamline Coverflow & Intro Splash animations for locked 60fps on phones */
