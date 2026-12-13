@@ -12,9 +12,14 @@
 
   const prefersReduced =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isMobileDevice =
+    window.matchMedia &&
+    window.matchMedia("(max-width: 900px), (hover: none) and (pointer: coarse)").matches;
 
-  if (!holoCanvas || !mistCanvas || prefersReduced) {
+  if (!holoCanvas || !mistCanvas || prefersReduced || isMobileDevice) {
     if (fallback) fallback.style.opacity = "1";
+    if (holoWrap) holoWrap.style.display = "none";
+    if (mistCanvas) mistCanvas.style.display = "none";
     return;
   }
 

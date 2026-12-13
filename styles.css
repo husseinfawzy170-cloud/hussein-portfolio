@@ -499,9 +499,11 @@ body.intro-active .neon-char-smoke {
   opacity: 0;
   pointer-events: none;
   background:
-    radial-gradient(120% 55% at 10% 0%, rgba(19, 109, 244, 0.2), transparent 65%),
-    radial-gradient(100% 45% at 100% 48%, rgba(34, 140, 170, 0.14), transparent 68%),
-    radial-gradient(120% 50% at 0% 100%, rgba(19, 109, 244, 0.16), transparent 65%);
+    radial-gradient(125% 55% at 15% 6%, rgba(19, 109, 244, 0.24), transparent 62%),
+    radial-gradient(105% 48% at 92% 38%, rgba(23, 185, 212, 0.18), transparent 65%),
+    radial-gradient(95% 46% at 22% 68%, rgba(145, 12, 32, 0.14), transparent 66%),
+    radial-gradient(120% 52% at 50% 100%, rgba(15, 92, 196, 0.2), transparent 68%),
+    #06070a;
 }
 
 .ps-scanlines {
@@ -1834,10 +1836,9 @@ html[dir="rtl"] @keyframes marqueeScroll {
   height: 100%;
   object-fit: contain;
   opacity: 0;
-  transform: scale(1.05);
-  transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+  transform: scale(1.04);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
@@ -2800,5 +2801,121 @@ html[dir="rtl"] @keyframes marqueeScroll {
 @media (max-width: 640px) {
   .social-gallery-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Pause neon color repaint when hero is scrolled out of viewport */
+.neon-name-wrap.neon-paused,
+.neon-name-wrap.neon-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Skip off-screen card layout/paint until near viewport */
+.project-card,
+.social-card,
+.service-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 420px;
+}
+
+/* ============================================================================
+   MOBILE PERFORMANCE TUNING (Eliminates GPU blur/backdrop/WebGL bottlenecks)
+   ============================================================================ */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  /* 1. Replace heavy fixed WebGL + scanline repaints with lightweight CSS mist */
+  .ps-bg-holo,
+  #ps-holo-canvas,
+  #ps-mist-canvas,
+  .ps-scanlines::after {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .ps-mist-fallback {
+    opacity: 1 !important;
+  }
+
+  /* 2. Remove expensive backdrop-filter blur passes across scrolling cards & header */
+  .site-header,
+  .mobile-drawer,
+  .project-card,
+  .service-card,
+  .stat-card,
+  .faq-item,
+  .outro-card,
+  .detail-panel,
+  .social-card,
+  .studio-float-badge,
+  .card-slide-dots,
+  .stage-card,
+  .modal-dialog,
+  .lightbox-dialog {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .site-header {
+    background: rgba(8, 9, 13, 0.94);
+  }
+
+  .mobile-drawer {
+    background: rgba(8, 9, 13, 0.98);
+  }
+
+  /* 3. Replace 16 Gaussian blur/drop-shadow filter passes on HUSSEIN with crisp zero-lag glow */
+  .neon-name-wrap {
+    padding: 16px 12px;
+    animation: none !important;
+  }
+
+  .neon-smoke-aura {
+    filter: none !important;
+    background: radial-gradient(ellipse 68% 60% at 50% 52%, rgba(215, 16, 38, 0.34), rgba(14, 135, 185, 0.14) 55%, transparent 76%);
+  }
+
+  .neon-char-smoke,
+  .neon-smoke-wisp {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .neon-char-face {
+    filter: none !important;
+    background: linear-gradient(180deg, #ff9ba3 0%, #e0112b 52%, #8c0414 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-stroke: 1.2px rgba(255, 145, 155, 0.65);
+    text-shadow: 0 0 18px rgba(224, 17, 43, 0.55);
+  }
+
+  /* 4. Streamline Coverflow & Intro Splash animations for locked 60fps on phones */
+  .cf-viewport {
+    perspective: 1100px;
+  }
+
+  .cf-slide {
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.58);
+    will-change: auto;
+  }
+
+  .cf-slide.is-active {
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.7), 0 0 20px rgba(23, 255, 255, 0.14);
+    will-change: transform, opacity;
+  }
+
+  .intro-smoke-back,
+  .intro-smoke-front {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .intro-portrait-img {
+    animation: none !important;
+    will-change: auto;
+  }
+
+  .intro-copy-float,
+  .intro-portrait-float {
+    animation-duration: 4.5s;
   }
 }

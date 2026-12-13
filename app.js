@@ -1036,6 +1036,20 @@
       }
 
       const tx = -50 + shiftPct;
+      if (!visible && opacity <= 0.005) {
+        if (el.dataset.cfHidden !== "1") {
+          el.style.visibility = "hidden";
+          el.style.opacity = "0";
+          el.style.pointerEvents = "none";
+          el.classList.remove("is-active");
+          el.dataset.cfHidden = "1";
+        }
+        return;
+      }
+      if (el.dataset.cfHidden === "1") {
+        el.style.visibility = "visible";
+        el.dataset.cfHidden = "0";
+      }
       el.style.transform = `translate3d(${tx.toFixed(2)}%, 0, ${tz.toFixed(1)}px) scale(${scale.toFixed(3)}) rotateY(${rotY.toFixed(2)}deg)`;
       el.style.opacity = opacity.toFixed(3);
       el.style.zIndex = String(Math.round(100 - absD * 15));
@@ -1102,10 +1116,11 @@
   function renderCoverflow() {
     if (!cfViewport) return;
     const total = CF_SLIDES.length;
+    const isMobile = window.innerWidth <= 900;
     cfViewport.innerHTML = CF_SLIDES.map((s, i) => {
       const title = currentLang === "ar" ? s.titleAr : s.titleEn;
       const tag = currentLang === "ar" ? s.tagAr : s.tagEn;
-      const eager = i < 4 || i >= total - 3;
+      const eager = isMobile ? i < 2 : i < 4 || i >= total - 3;
       return `
         <a class="cf-slide" href="${s.href}" data-cf-idx="${i}" aria-label="${title}" draggable="false">
           <div class="cf-slide-media">
@@ -1158,11 +1173,12 @@
     ensureCfTick();
   }
 
+  let cfInViewport = true;
   function resetCfTimer() {
     if (cfTimer) clearInterval(cfTimer);
     if (cfAuto && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       cfTimer = setInterval(() => {
-        if (!document.hidden && !document.body.classList.contains("intro-active")) cfStep(1);
+        if (!document.hidden && cfInViewport && !document.body.classList.contains("intro-active")) cfStep(1);
       }, 3600);
     }
   }
@@ -1220,6 +1236,15 @@
 
   const heroShowcaseEl = document.getElementById("hero-showcase");
   if (heroShowcaseEl) {
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        (entries) => {
+          cfInViewport = entries[0]?.isIntersecting ?? true;
+        },
+        { threshold: 0.05 }
+      ).observe(heroShowcaseEl);
+    }
+
     heroShowcaseEl.addEventListener("mouseenter", () => {
       if (cfTimer) clearInterval(cfTimer);
     });
@@ -1228,24 +1253,49 @@
     });
 
     let touchStartX = 0;
+    let touchStartY = 0;
     let touchLastX = 0;
+    let touchAxis = null;
     heroShowcaseEl.addEventListener("touchstart", (e) => {
       touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
       touchLastX = touchStartX;
+      touchAxis = null;
       if (cfTimer) clearInterval(cfTimer);
     }, { passive: true });
     heroShowcaseEl.addEventListener("touchmove", (e) => {
       const x = e.changedTouches[0].clientX;
+      const y = e.changedTouches[0].clientY;
+      if (!touchAxis) {
+        const ax = Math.abs(x - touchStartX);
+        const ay = Math.abs(y - touchStartY);
+        if (ax < 6 && ay < 6) return;
+        touchAxis = ax > ay ? "x" : "y";
+      }
+      if (touchAxis !== "x") return;
       const dx = x - touchLastX;
       touchLastX = x;
-      cfTarget -= dx / 180;
+      cfTarget -= dx / 210;
       ensureCfTick();
     }, { passive: true });
     heroShowcaseEl.addEventListener("touchend", () => {
-      cfTarget = Math.round(cfTarget);
-      ensureCfTick();
+      if (touchAxis === "x") {
+        cfTarget = Math.round(cfTarget);
+        ensureCfTick();
+      }
+      touchAxis = null;
       resetCfTimer();
     }, { passive: true });
+  }
+
+  // Pause Hero Neon CSS animation when scrolled off-screen to save CPU/GPU
+  if (neonWrap && "IntersectionObserver" in window) {
+    new IntersectionObserver(
+      (entries) => {
+        neonWrap.classList.toggle("neon-paused", !entries[0]?.isIntersecting);
+      },
+      { threshold: 0.01 }
+    ).observe(neonWrap);
   }
 
   window.addEventListener("resize", () => {
