@@ -1,0 +1,23 @@
+{
+  "name": "HUSSEIN — تصميم مواقع، موشن جرافيك، وبوستات إعلانية",
+  "short_name": "HUSSEIN",
+  "description": "بورتفوليو حسين (HUSSEIN) المتخصص في تصميم وتطوير المواقع الإلكترونية، فيديوهات الموشن جرافيك والريلز، وتصميم البوستات الإعلانية والهويات البصرية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101012",
+  "theme_color": "#101012",
+  "icons": [
+    {
+      "src": "/assets/hussein-portrait.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
+    },
+    {
+      "src": "/assets/og-preview-v2.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg"
+    }
+  ]
+}

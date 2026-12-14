@@ -118,6 +118,48 @@
 
     document.title = `${title} — HUSSEIN`;
 
+    const projectUrl = `https://7ssein-portfolio.pages.dev/project.html?id=${encodeURIComponent(project.id)}`;
+    const canonicalEl = document.getElementById("canonical-link") || document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute("href", projectUrl);
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && summary) metaDesc.setAttribute("content", summary);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", `${title} — HUSSEIN`);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc && summary) ogDesc.setAttribute("content", summary);
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute("content", projectUrl);
+
+    let ldEl = document.getElementById("project-jsonld");
+    if (!ldEl) {
+      ldEl = document.createElement("script");
+      ldEl.type = "application/ld+json";
+      ldEl.id = "project-jsonld";
+      document.head.appendChild(ldEl);
+    }
+    const imgPath = project.thumb || (project.mediaType === "image" ? project.media : "assets/og-preview-v2.jpg");
+    ldEl.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CreativeWork",
+          "name": title,
+          "description": summary,
+          "url": projectUrl,
+          "image": `https://7ssein-portfolio.pages.dev/${imgPath.replace(/^\/+/, "")}`,
+          "creator": { "@type": "Person", "name": "HUSSEIN", "url": "https://7ssein-portfolio.pages.dev/" },
+          "datePublished": project.year || "2026"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "الرئيسية — HUSSEIN", "item": "https://7ssein-portfolio.pages.dev/" },
+            { "@type": "ListItem", "position": 2, "name": title, "item": projectUrl }
+          ]
+        }
+      ]
+    });
+
     const gallery = project.gallery && project.gallery.length ? project.gallery : project.media ? [project.media] : [];
 
     root.innerHTML = `

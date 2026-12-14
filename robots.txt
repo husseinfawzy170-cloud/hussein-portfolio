@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Disallow raw temporary or oversized non-indexable paths if any
+Disallow: /.cloudflare/
+
+Sitemap: https://7ssein-portfolio.pages.dev/sitemap.xml
