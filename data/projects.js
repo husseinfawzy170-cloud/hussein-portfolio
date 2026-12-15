@@ -186,6 +186,53 @@ window.PORTFOLIO_DATA = {
       liveUrl: "https://wadgtech-store.wadg.workers.dev/"
     },
     {
+      id: "smst-lab-cabinet",
+      category: "web",
+      categoryLabelAr: "تطبيق ويب 3D",
+      categoryLabelEn: "3D Web Application",
+      titleAr: "دولاب المعمل ثلاثي الأبعاد — SMST Lab Cabinet 3D",
+      titleEn: "SMST Lab Cabinet — Interactive 3D Lab Inventory",
+      summaryAr: "محاكاة ثلاثية الأبعاد واقعية (Three.js) لمعمل شركة SMST TRADING بالكامل تضم 15 وحدة تخزين و503 مادة خام؛ افتح أي باب أو درج بحركة 3D لاستعراض محتوياته وصورته الحقيقية مع البحث الفوري، الوضع الليلي والنهاري، لوحة تحكم، وتطبيق تشغيل بملف واحد LAB.exe.",
+      summaryEn: "Photorealistic interactive 3D WebGL (Three.js) digital twin of the SMST TRADING cosmetics R&D lab indexing 15 storage units and 503 raw materials with animated 3D doors & drawers, instant search, day/night lighting, bilingual AR/EN UI, admin panel, and a standalone single-file LAB.exe launcher.",
+      year: "2026",
+      client: "SMST TRADING — معمل الأبحاث والتطوير",
+      domain: "Offline 3D Web & Desktop App (LAB.exe)",
+      roleAr: "بناء غرفة 3D بـ Three.js، تصميم UI/UX، لوحة التحكم وتغليف LAB.exe",
+      roleEn: "Three.js 3D Room Architecture, UI/UX, Admin Panel & LAB.exe Packaging",
+      deliverables: ["Interactive 3D Room", "503 Raw Materials", "Day/Night & AR/EN", "Single-File LAB.exe"],
+      highlightsAr: [
+        "محاكاة ثلاثية الأبعاد حقيقية لغرفة المعمل بالكامل (Three.js WebGL) بنفس ترتيب الوحدات والأجهزة والرفوف في الواقع مع 4 زوايا كاميرا وحرية دوران وتقريب.",
+        "تفاعل 3D حقيقي: فتح أي باب بزاوية ثلاثية الأبعاد وسحب أي درج لبره مع عرض محتوياته وصورته الحقيقية داخل المعمل.",
+        "فهرسة 503 مادة خام عبر 15 وحدة مع بحث فوري يوجّه الكاميرا تلقائيًا للوحدة المطلوبة، ووضع مبسّط بالبطاقات ولوحة تحكم محمية برقم سري.",
+        "تبديل فوري بين الوضع النهاري والليلي (بإضاءة ليلية واقعية للغرفة والشباك) واللغتين AR/EN، وربط مباشر بتطبيق الشهادات SMST COA، وتغليف المشروع في ملف واحد LAB.exe يعمل أوفلاين."
+      ],
+      highlightsEn: [
+        "True interactive 3D WebGL model of the entire cosmetics lab room with realistic materials, lab equipment, wall frames, and smooth orbit/zoom camera presets.",
+        "Animated 3D doors and pull-out drawers opening cleanly to display compartment inventory alongside real in-lab photographs.",
+        "Instant search across 503 raw materials and 15 units with auto-focus camera fly-to, Simple Card view, and PIN-protected admin dashboard.",
+        "Live Day/Night 3D room lighting, bilingual AR/EN interface, direct SMST COA App integration, and single-file offline Windows launcher (LAB.exe)."
+      ],
+      media: "assets/web-slides/smst-lab-01-hero.webp",
+      thumb: "assets/thumbs/web-slides/smst-lab-01-hero.webp",
+      gallery: [
+        "assets/web-slides/smst-lab-01-hero.webp",
+        "assets/web-slides/smst-lab-02-night.webp",
+        "assets/web-slides/smst-lab-03-window.webp",
+        "assets/web-slides/smst-lab-04-search.webp",
+        "assets/web-slides/smst-lab-05-simple.webp"
+      ],
+      galleryThumbs: [
+        "assets/thumbs/web-slides/smst-lab-01-hero.webp",
+        "assets/thumbs/web-slides/smst-lab-02-night.webp",
+        "assets/thumbs/web-slides/smst-lab-03-window.webp",
+        "assets/thumbs/web-slides/smst-lab-04-search.webp",
+        "assets/thumbs/web-slides/smst-lab-05-simple.webp"
+      ],
+      mediaType: "image",
+      accent: "#F2661F",
+      liveUrl: ""
+    },
+    {
       id: "certificates-platform",
       category: "web",
       categoryLabelAr: "تطبيق ويب",

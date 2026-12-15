@@ -832,6 +832,17 @@
       isVideo: false
     },
     {
+      titleAr: "دولاب المعمل 3D — SMST Lab Cabinet",
+      titleEn: "SMST Lab Cabinet — 3D Lab Inventory",
+      tagAr: "تطبيق ويب 3D",
+      tagEn: "3D Web App",
+      subAr: "محاكاة ثلاثية الأبعاد واقعية للمعمل بالكامل تضم 15 وحدة و503 مادة خام",
+      subEn: "Interactive Three.js 3D digital twin of the lab indexing 503 raw materials",
+      img: "assets/thumbs/smst-lab-hero.webp",
+      href: "project.html?id=smst-lab-cabinet",
+      isVideo: false
+    },
+    {
       titleAr: "تطبيق الشهادات — SMST Trading COA",
       titleEn: "SMST Trading — COA Archive App",
       tagAr: "تطبيق ويب",
